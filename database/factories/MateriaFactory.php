@@ -17,12 +17,12 @@ class MateriaFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-{
-    return [
-        'carrera_id' => Carrera::factory(),
-        'codigo'     => strtoupper(fake()->unique()->bothify('MAT-###')),
-        'nombre'     => fake()->words(3, true),
-        'nivel'      => fake()->numberBetween(1, 8),
-    ];
-}
+    {
+        return [
+            'carrera_id' => Carrera::factory(),
+            'codigo' => strtoupper(fake()->unique()->bothify('MAT-###')),
+            'nombre' => fake()->words(3, true),
+            'nivel' => fake()->numberBetween(1, 8),
+        ];
+    }
 }

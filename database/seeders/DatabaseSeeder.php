@@ -14,27 +14,27 @@ class DatabaseSeeder extends Seeder
     {
         $carrerasData = [
             [
-                'nombre'        => 'Ingeniería en Software',
+                'nombre' => 'Ingeniería en Software',
                 'total_niveles' => 8,
-                'materias'      => [
+                'materias' => [
                     ['codigo' => 'SW-101', 'nombre' => 'Programación en Capas', 'nivel' => 3],
                     ['codigo' => 'SW-102', 'nombre' => 'Base de Datos', 'nivel' => 3],
                     ['codigo' => 'SW-201', 'nombre' => 'Ingeniería de Software', 'nivel' => 5],
                 ],
             ],
             [
-                'nombre'        => 'Derecho',
+                'nombre' => 'Derecho',
                 'total_niveles' => 9,
-                'materias'      => [
+                'materias' => [
                     ['codigo' => 'DER-101', 'nombre' => 'Derecho Civil', 'nivel' => 2],
                     ['codigo' => 'DER-102', 'nombre' => 'Derecho Constitucional', 'nivel' => 4],
                     ['codigo' => 'DER-201', 'nombre' => 'Derecho Penal', 'nivel' => 6],
                 ],
             ],
             [
-                'nombre'        => 'Medicina',
+                'nombre' => 'Medicina',
                 'total_niveles' => 10,
-                'materias'      => [
+                'materias' => [
                     ['codigo' => 'MED-101', 'nombre' => 'Anatomía Humana', 'nivel' => 1],
                     ['codigo' => 'MED-102', 'nombre' => 'Fisiología', 'nivel' => 3],
                     ['codigo' => 'MED-201', 'nombre' => 'Farmacología', 'nivel' => 6],
@@ -54,25 +54,23 @@ class DatabaseSeeder extends Seeder
                     ['codigo' => $mat['codigo']],
                     [
                         'carrera_id' => $carrera->id,
-                        'nombre'     => $mat['nombre'],
-                        'nivel'      => $mat['nivel'],
+                        'nombre' => $mat['nombre'],
+                        'nivel' => $mat['nivel'],
                     ]
                 ));
             }
-//una explicacion que entienda que hacer cada parte del codigo
-            // Crea 5 estudiantes por carrera con niveles válidos
+
             for ($i = 1; $i <= 5; $i++) {
                 $estudiante = Estudiante::factory()->create([
                     'carrera_id' => $carrera->id,
-                    'nivel'      => fake()->numberBetween(1, $carrera->total_niveles),
+                    'nivel' => fake()->numberBetween(1, $carrera->total_niveles),
                 ]);
 
-                // Registra una nota por cada materia de su carrera
                 foreach ($materias as $materia) {
                     Calificacion::create([
                         'estudiante_id' => $estudiante->id,
-                        'materia_id'    => $materia->id,
-                        'nota'          => fake()->randomFloat(2, 5, 10),
+                        'materia_id' => $materia->id,
+                        'nota' => fake()->randomFloat(2, 5, 10),
                     ]);
                 }
             }

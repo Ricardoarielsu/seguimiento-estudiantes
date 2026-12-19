@@ -16,10 +16,10 @@ class CarreraFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-{
-    return [
-        'nombre'        => fake()->unique()->words(3, true),
-        'total_niveles' => fake()->numberBetween(8, 10),
-    ];
-}
+    {
+        return [
+            'nombre' => fake()->unique()->words(3, true),
+            'total_niveles' => fake()->numberBetween(8, 10),
+        ];
+    }
 }
