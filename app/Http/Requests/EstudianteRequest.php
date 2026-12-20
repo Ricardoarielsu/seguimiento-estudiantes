@@ -20,11 +20,11 @@ class EstudianteRequest extends FormRequest
 
         return [
             'carrera_id' => ['required', 'integer', 'exists:carreras,id'],
-            'email'      => ['nullable', 'email', 'max:120'],
+            'email' => ['nullable', 'email', 'max:120'],
             'identificacion' => ['required', 'string', 'max:20', Rule::unique('estudiantes', 'identificacion')->ignore($this->route('estudiante'))],
             'nombres' => ['required', 'string', 'max:100'],
             'apellidos' => ['required', 'string', 'max:100'],
-            'nivel' => ['required', 'integer', 'min:1', 'max:' . $maxNivel],
+            'nivel' => ['required', 'integer', 'min:1', 'max:'.$maxNivel],
         ];
     }
 
@@ -48,8 +48,8 @@ class EstudianteRequest extends FormRequest
             'apellidos.max' => 'Los apellidos del estudiante no deben exceder los 100 caracteres.',
             'nivel.required' => 'El nivel del estudiante es obligatorio.',
             'nivel.integer' => 'El nivel del estudiante debe ser un número entero.',
-            'nivel.min' => "El nivel del estudiante debe ser al menos 1.",
-            'nivel.max' => "El nivel del estudiante no debe exceder el total de niveles de la carrera (:max).",
+            'nivel.min' => 'El nivel del estudiante debe ser al menos 1.',
+            'nivel.max' => 'El nivel del estudiante no debe exceder el total de niveles de la carrera (:max).',
         ];
     }
 }

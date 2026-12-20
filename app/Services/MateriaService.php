@@ -27,7 +27,7 @@ class MateriaService
             ->paginate($porPagina)
             ->withQueryString();
     }
-    
+
     public function listarPorCarrera(int $carreraId): Collection
     {
         return Materia::where('carrera_id', $carreraId)
@@ -44,6 +44,7 @@ class MateriaService
     public function actualizar(Materia $materia, array $dato): Materia
     {
         $materia->update($dato);
+
         return $materia;
     }
 
@@ -55,5 +56,4 @@ class MateriaService
 
         $materia->delete();
     }
-   
 }

@@ -7,7 +7,6 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
 class EstudianteService
-
 {
     private const NOTA_MINIMA = 7.0;
 
@@ -60,6 +59,7 @@ class EstudianteService
     public function actualizar(Estudiante $estudiante, array $dato): Estudiante
     {
         $estudiante->update($dato);
+
         return $estudiante;
     }
 
@@ -67,7 +67,7 @@ class EstudianteService
     {
         $estudiante->delete();
     }
-    
+
     public function listarTodos(): Collection
     {
         return Estudiante::orderBy('apellidos')
@@ -80,12 +80,12 @@ class EstudianteService
         $estudiante->load(['carrera', 'calificaciones.materia']);
 
         $calificaciones = $estudiante->calificaciones;
-        $totalMaterias  = $calificaciones->count();
-        $aprobadas      = $calificaciones->where('nota', '>=', self::NOTA_MINIMA)->count();
-        $reprobadas      = $totalMaterias - $aprobadas;
-        $promedio       = $totalMaterias > 0 ? round($calificaciones->avg('nota'), 2) : null;
-        $estado         = $promedio !== null ? ($promedio >= self::NOTA_MINIMA ? 'Aprobado' : 'Reprobado') : 'Sin calificaciones';
-        
+        $totalMaterias = $calificaciones->count();
+        $aprobadas = $calificaciones->where('nota', '>=', self::NOTA_MINIMA)->count();
+        $reprobadas = $totalMaterias - $aprobadas;
+        $promedio = $totalMaterias > 0 ? round($calificaciones->avg('nota'), 2) : null;
+        $estado = $promedio !== null ? ($promedio >= self::NOTA_MINIMA ? 'Aprobado' : 'Reprobado') : 'Sin calificaciones';
+
         return [
             'estudiante' => $estudiante,
             'total_materias' => $totalMaterias,
@@ -95,6 +95,6 @@ class EstudianteService
             'estado' => $estado,
             'calificaciones' => $calificaciones,
         ];
-       
+
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Services;
+
 use App\Models\Carrera;
 use DomainException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -12,7 +13,7 @@ class CarreraService
     {
         return Carrera::orderBy('nombre')->get();
     }
-    
+
     public function guardar(array $dato): Carrera
     {
         return Carrera::create($dato);
@@ -21,6 +22,7 @@ class CarreraService
     public function actualizar(Carrera $carrera, array $dato): Carrera
     {
         $carrera->update($dato);
+
         return $carrera;
     }
 
@@ -30,15 +32,13 @@ class CarreraService
             ->orderBy('nombre')
             ->paginate($cantidad);
     }
-    
+
     public function eliminar(Carrera $carrera): void
     {
-        if ($carrera->estudiantes()->exists()|| $carrera->materias()->exists()) {
+        if ($carrera->estudiantes()->exists() || $carrera->materias()->exists()) {
             throw new DomainException('No se puede eliminar la carrera porque tiene estudiantes o materias asociadas.');
         }
 
         $carrera->delete();
     }
-
-    
 }

@@ -2,14 +2,13 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use App\Models\Carrera;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class MateriaRequest extends FormRequest
 {
-
     public function authorize(): bool
     {
 
@@ -25,12 +24,13 @@ class MateriaRequest extends FormRequest
     {
         $carrera = Carrera::find($this->input('carrera_id'));
         $maxNivel = $carrera?->total_niveles ?? 12;
+
         return [
-         'carrera_id' => ['required', 'integer', 'exists:carreras,id' ],
-            
-         'codigo' => ['required', 'string', 'max:20', Rule::unique('materias', 'codigo')->ignore($this->route('materia'))],
-         'nombre' => ['required' , 'string' , 'max:120'],
-        'nivel' => ['required', 'integer', 'min:1', 'max:' . $maxNivel],
+            'carrera_id' => ['required', 'integer', 'exists:carreras,id'],
+
+            'codigo' => ['required', 'string', 'max:20', Rule::unique('materias', 'codigo')->ignore($this->route('materia'))],
+            'nombre' => ['required', 'string', 'max:120'],
+            'nivel' => ['required', 'integer', 'min:1', 'max:'.$maxNivel],
 
         ];
     }
@@ -51,7 +51,7 @@ class MateriaRequest extends FormRequest
             'nivel.required' => 'El nivel de la materia es obligatorio.',
             'nivel.integer' => 'El nivel de la materia debe ser un número entero.',
             'nivel.min' => 'El nivel de la materia debe ser al menos 1.',
-            'nivel.max' => "El nivel de la materia no debe exceder el total de niveles de la carrera (:max).",
+            'nivel.max' => 'El nivel de la materia no debe exceder el total de niveles de la carrera (:max).',
         ];
     }
 }
