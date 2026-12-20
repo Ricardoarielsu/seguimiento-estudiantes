@@ -10,16 +10,16 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-{
-    Schema::create('materias', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('carrera_id')->constrained('carreras')->restrictOnDelete();
-        $table->string('codigo', 20)->unique();
-        $table->string('nombre', 120);
-        $table->unsignedTinyInteger('nivel');
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('materias', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('carrera_id')->constrained('carreras')->restrictOnDelete();
+            $table->string('codigo', 20)->unique();
+            $table->string('nombre', 120);
+            $table->unsignedTinyInteger('nivel');
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.
